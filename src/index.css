@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system — indigo/violet on near-black with subtle gradients.
+   All colors are HSL. Use semantic tokens only.
+*/
+
+@layer base {
+  :root {
+    --background: 240 24% 98%;
+    --foreground: 240 15% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 15% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 15% 12%;
+
+    --primary: 252 83% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 270 90% 70%;
+
+    --secondary: 240 12% 96%;
+    --secondary-foreground: 240 15% 12%;
+
+    --muted: 240 12% 95%;
+    --muted-foreground: 240 6% 42%;
+
+    --accent: 270 90% 96%;
+    --accent-foreground: 252 83% 40%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 70% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 240 15% 12%;
+
+    --border: 240 12% 90%;
+    --input: 240 12% 90%;
+    --ring: 252 83% 60%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(252 83% 60%), hsl(270 90% 70%));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(252 83% 60% / 0.15), transparent 60%),
+                     radial-gradient(ellipse at bottom right, hsl(270 90% 70% / 0.12), transparent 60%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100% / 0.9), hsl(240 24% 98% / 0.7));
+
+    --shadow-sm: 0 1px 2px hsl(240 15% 12% / 0.04);
+    --shadow-md: 0 4px 16px -4px hsl(252 83% 60% / 0.18);
+    --shadow-lg: 0 20px 40px -16px hsl(252 83% 60% / 0.30);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 252 83% 60%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 252 83% 60%;
+  }
+
+  .dark {
+    --background: 240 18% 7%;
+    --foreground: 240 10% 96%;
+
+    --card: 240 18% 10%;
+    --card-foreground: 240 10% 96%;
+
+    --popover: 240 18% 10%;
+    --popover-foreground: 240 10% 96%;
+
+    --primary: 270 90% 70%;
+    --primary-foreground: 240 18% 7%;
+    --primary-glow: 252 83% 65%;
+
+    --secondary: 240 14% 14%;
+    --secondary-foreground: 240 10% 96%;
+
+    --muted: 240 14% 14%;
+    --muted-foreground: 240 6% 65%;
+
+    --accent: 252 50% 18%;
+    --accent-foreground: 270 90% 80%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 240 18% 7%;
+
+    --border: 240 14% 18%;
+    --input: 240 14% 18%;
+    --ring: 270 90% 70%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(252 83% 60%), hsl(270 90% 70%));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(270 90% 70% / 0.18), transparent 60%),
+                     radial-gradient(ellipse at bottom right, hsl(252 83% 60% / 0.15), transparent 60%);
+    --gradient-card: linear-gradient(180deg, hsl(240 18% 11% / 0.9), hsl(240 18% 8% / 0.7));
+
+    --sidebar-background: 240 18% 9%;
+    --sidebar-foreground: 240 10% 90%;
+    --sidebar-primary: 270 90% 70%;
+    --sidebar-primary-foreground: 240 18% 7%;
+    --sidebar-accent: 240 14% 14%;
+    --sidebar-accent-foreground: 240 10% 96%;
+    --sidebar-border: 240 14% 18%;
+    --sidebar-ring: 270 90% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+}
+
+@layer utilities {
+  .bg-gradient-primary { background-image: var(--gradient-primary); }
+  .bg-gradient-hero { background-image: var(--gradient-hero); }
+  .bg-gradient-card { background-image: var(--gradient-card); }
+  .shadow-elegant { box-shadow: var(--shadow-md); }
+  .shadow-glow { box-shadow: var(--shadow-lg); }
+  .text-gradient {
+    background-image: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
